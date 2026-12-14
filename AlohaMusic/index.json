@@ -4,24 +4,24 @@
     {
       "id": "aloha-channels",
       "name": "官方源",
-      "version": "2.2.0",
+      "version": "2.2.1",
       "description": "官方源合一：映匣官方源播放解析（运行时读取 bright-harbor.pages.dev/v1/tvbox.json 的 yingxiaMusic，全部六个通道咪咕/念心/VKeys/GD音乐台/星海/HYW 按源的 order/primaries 顺序解析 QQ/网易/酷我/咪咕播放地址，不删减；填入 HYW 公开脚本中的密钥后才会启用。GD音乐台(music.gdstudio.xyz)仅限个人非商业使用，每 5 分钟最多 50 次请求。星海（yy.zddyr.top）要求注明来源且勿滥用，因此只在其他通道失败时使用），加 QQ音乐/网易云/酷我/咪咕/Apple Music 的搜索（QQ/网易/Apple 含专辑与歌手）、歌单、首页（QQ/网易含排行榜、推荐歌单与新专辑；Apple 含专辑与歌单读取、无播放），QQ/网易/酷我歌词，以及 Spotify/酷狗/汽水公开歌单读取（只有歌名、按歌名匹配；Spotify 与 Apple 歌单只读前 100 首；各平台分享短链由插件自行打开）。无登录。不装此插件，Aloha 没有这些平台内容。",
       "author": "Aloha",
       "url": "https://raw.githubusercontent.com/iSkyJIE/AppData/main/AlohaMusic/official-source.alohaPlugin",
-      "sha256": "1e96222555137d9f9020350484d40ff6aa217db7ee56a73f954a5a3e58d51456",
-      "size": 21068,
+      "sha256": "04892a076edd5ce32dee8054b9b5e28681b07d34c40bc1f3feaec16dc44318eb",
+      "size": 23545,
       "channel": "stable",
       "tag": "正式版"
     },
     {
       "id": "youtube",
       "name": "YouTube",
-      "version": "1.1.5",
+      "version": "1.1.6",
       "description": "接入 YouTube 平台：可登录 Google 账号（网页登录），推荐页与探索页显示 YouTube 内容，音乐库同步歌单/喜欢/历史；搜索歌曲与歌单、播放音频（HLS 分片即点即播，m4a 直链兜底）、字幕歌词。未登录也可游客使用。不装此插件，Aloha 没有 YouTube 内容。",
       "author": "Aloha",
       "url": "https://raw.githubusercontent.com/iSkyJIE/AppData/main/AlohaMusic/youtube.alohaPlugin",
-      "sha256": "0464834262bcff01a5ad58a9df1542d24a7312e94b2d2541816a374b3ec862fc",
-      "size": 14491,
+      "sha256": "914c0d7738d334c15204988243f93e7cd3075ed9a22b4f2f83d0880f35fb82f6",
+      "size": 16237,
       "channel": "stable",
       "tag": "正式版"
     }

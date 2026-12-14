@@ -16,12 +16,12 @@
     {
       "id": "youtube",
       "name": "YouTube",
-      "version": "1.0.2",
-      "description": "接入 YouTube：搜索歌曲与歌单、读取公开歌单、播放音频（m4a 直链，HLS 兜底）、字幕歌词。无需登录；不装此插件，Aloha 没有 YouTube 内容。",
+      "version": "1.1.0",
+      "description": "接入 YouTube 平台：可登录 Google 账号（网页登录），推荐页与探索页显示 YouTube 内容，音乐库同步歌单/喜欢/历史；搜索歌曲与歌单、播放音频（m4a 直链，HLS 兜底）、字幕歌词。未登录也可游客使用。不装此插件，Aloha 没有 YouTube 内容。",
       "author": "Aloha",
       "url": "https://cdn.jsdelivr.net/gh/iSkyJIE/AppData@main/AlohaMusic/youtube.alohaPlugin",
-      "sha256": "cd26511bdb5a03591418976fd10597a32a1d4555fde9991748f4362e0647bdae",
-      "size": 8412,
+      "sha256": "fee558b7785bfc54813bd48e1fa0c33ff9094ce38804728dc66a87c7a0fdac3b",
+      "size": 11534,
       "channel": "stable",
       "tag": "正式版"
     }

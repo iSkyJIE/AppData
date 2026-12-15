@@ -4,12 +4,12 @@
     {
       "id": "aloha-channels",
       "name": "官方源",
-      "version": "2.2.2",
-      "description": "官方源：映匣官方源播放解析（运行时读取 bright-harbor.pages.dev/v1/tvbox.json 的 yingxiaMusic，全部六个通道咪咕/念心/VKeys/GD音乐台/星海/HYW 按源的 order/primaries 顺序解析 QQ/网易/酷我/咪咕播放地址，不删减；填入 HYW 公开脚本中的密钥后才会启用。GD音乐台(music.gdstudio.xyz)仅限个人非商业使用，每 5 分钟最多 50 次请求。星海（yy.zddyr.top）要求注明来源且勿滥用，因此只在其他通道失败时使用）。只有映匣官方源，不含其他平台。无登录。",
+      "version": "2.3.0",
+      "description": "官方源：映匣官方源一个插件全套——内容（QQ/网易/酷我/咪咕/Apple 搜索、排行榜、推荐歌单、新专辑、专辑与歌手、歌词）与播放解析（运行时读取 bright-harbor.pages.dev/v1/tvbox.json 的 yingxiaMusic，全部六个通道咪咕/念心/VKeys/GD音乐台/星海/HYW 按源的 order/primaries 顺序解析，不删减；HYW 填密钥后启用。GD音乐台仅限个人非商业、每5分钟50次；星海只在其他通道失败时用）都在这一个官方源里，不显示其他平台条目。只装它就能用。无登录。",
       "author": "Aloha",
       "url": "https://raw.githubusercontent.com/iSkyJIE/AppData/main/AlohaMusic/official-source.alohaPlugin",
-      "sha256": "1db27a0d73bb4fb02caaa6867b807a9ccf6cdab3edfc0b61ad5a8f0f408f7667",
-      "size": 5810,
+      "sha256": "715ea1c884979212caf899572afa6ddbea2cdb68e6bb3feb29aed9a33dedd38d",
+      "size": 16275,
       "channel": "stable",
       "tag": "正式版"
     },

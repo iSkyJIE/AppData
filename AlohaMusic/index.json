@@ -16,12 +16,12 @@
     {
       "id": "youtube",
       "name": "YouTube",
-      "version": "1.3.8",
+      "version": "1.3.9",
       "description": "Aloha 的 YouTube 插件：可收藏公开播放列表（粘贴公开歌单链接即可收藏播放），支持搜索歌曲/歌单/MV、登录、音乐库、推荐、探索、歌词与评论；未登录也可游客使用。部分曲目需用官方播放器。",
       "author": "Aloha",
       "url": "https://raw.githubusercontent.com/iSkyJIE/AppData/main/AlohaMusic/youtube.alohaPlugin",
-      "sha256": "1551e7e3091d011ac324b3cde47eaa95129227f437a9fb8edde1b91dd00e1409",
-      "size": 96966,
+      "sha256": "d8928bfb3748d52243fe863f8765cb9f904691ff1d9ea81ab071ba80c9ed6a75",
+      "size": 96930,
       "channel": "stable",
       "tag": "正式版"
     }

@@ -3,13 +3,13 @@
   "plugins": [
     {
       "id": "aloha-channels",
-      "name": "默认音源",
-      "version": "2.3.6",
-      "description": "默认音源：只做播放解析——运行时读取 bright-harbor.pages.dev/v1/tvbox.json 的 yingxiaMusic，全部六个通道咪咕/念心/VKeys/GD音乐台/星海/HYW 按源的 order/primaries 顺序解析，不删减；HYW 填密钥后启用。GD音乐台仅限个人非商业、每5分钟50次；星海只在其他通道失败时用。内容目录（QQ/网易/酷我/咪咕/Apple 搜索、排行榜、推荐歌单、新专辑、专辑与歌手、歌词）在宿主本身，按映匣；安装后来源与账号音乐类的推荐音源对应这里的渠道。无登录。",
+      "name": "Aloha音源",
+      "version": "2.3.7",
+      "description": "Aloha音源：只做播放解析——运行时读取 bright-harbor.pages.dev/v1/tvbox.json 的 yingxiaMusic，全部六个通道咪咕/念心/VKeys/GD音乐台/星海/HYW 按源的 order/primaries 顺序解析，不删减；HYW 填密钥后启用。GD音乐台仅限个人非商业、每5分钟50次；星海只在其他通道失败时用。内容目录（QQ/网易/酷我/咪咕/Apple 搜索、排行榜、推荐歌单、新专辑、专辑与歌手、歌词）在宿主本身，按映匣；安装后来源与账号音乐类的推荐音源对应这里的渠道。无登录。",
       "author": "Aloha",
-      "url": "https://raw.githubusercontent.com/iSkyJIE/AppData/main/AlohaMusic/official-source.alohaPlugin?v=2.3.6",
-      "sha256": "d9bcf9d4498f6a2e1924cf90395596f5d85ed10569ec24f60b08c0669606b1c6",
-      "size": 6626,
+      "url": "https://raw.githubusercontent.com/iSkyJIE/AppData/main/AlohaMusic/official-source.alohaPlugin?v=2.3.7",
+      "sha256": "31800e3b43a0f94bb15b7a8444d3b95e21d8de1143aad153075bff6e76114ec1",
+      "size": 6601,
       "channel": "stable",
       "tag": "正式版"
     },

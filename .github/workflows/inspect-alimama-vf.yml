@@ -5,6 +5,7 @@ on:
   push:
     paths:
       - ".github/workflows/inspect-alimama-vf.yml"
+      - ".font-build/**"
 
 permissions:
   contents: read
@@ -27,7 +28,7 @@ jobs:
           python -m pip install --quiet fonttools brotli
           cat > inspect_font.py <<'PY'
           from pathlib import Path
-          from fontTools.ttLib import TTFont
+          from fontTools.ttLib import TTFont, TTCollection
           import json
 
           root = Path("extracted")
@@ -36,12 +37,7 @@ jobs:
               if not path.is_file() or path.suffix.lower() not in {".ttf", ".otf", ".ttc"}:
                   continue
               try:
-                  if path.suffix.lower() == ".ttc":
-                      from fontTools.ttLib import TTCollection
-                      coll = TTCollection(str(path), lazy=False)
-                      fonts = coll.fonts
-                  else:
-                      fonts = [TTFont(str(path), lazy=False)]
+                  fonts = TTCollection(str(path), lazy=False).fonts if path.suffix.lower() == ".ttc" else [TTFont(str(path), lazy=False)]
                   for index, font in enumerate(fonts):
                       names = {}
                       if "name" in font:
@@ -53,7 +49,7 @@ jobs:
                       instances = []
                       if "fvar" in font:
                           axes = [{"tag": a.axisTag, "min": a.minValue, "default": a.defaultValue, "max": a.maxValue} for a in font["fvar"].axes]
-                          instances = [{"name": (font["name"].getDebugName(i.subfamilyNameID) or ""), "coordinates": i.coordinates} for i in font["fvar"].instances]
+                          instances = [{"name": font["name"].getDebugName(i.subfamilyNameID) or "", "coordinates": i.coordinates} for i in font["fvar"].instances]
                       ligatures = []
                       if "GSUB" in font and font["GSUB"].table.LookupList:
                           for li, lookup in enumerate(font["GSUB"].table.LookupList.Lookup):
@@ -63,11 +59,7 @@ jobs:
                                           for rec in records:
                                               if first == "f" and rec.Component in (["i"], ["l"]):
                                                   ligatures.append({"lookup": li, "first": first, "components": rec.Component, "replacement": rec.LigGlyph})
-                      reports.append({
-                          "file": str(path), "face": index, "glyphs": len(font.getGlyphOrder()),
-                          "tables": sorted(font.keys()), "names": {k: sorted(v) for k,v in names.items()},
-                          "axes": axes, "named_instances": instances, "fi_fl_ligatures": ligatures
-                      })
+                      reports.append({"file": str(path), "face": index, "glyphs": len(font.getGlyphOrder()), "tables": sorted(font.keys()), "names": {k: sorted(v) for k,v in names.items()}, "axes": axes, "named_instances": instances, "fi_fl_ligatures": ligatures})
               except Exception as e:
                   reports.append({"file": str(path), "error": repr(e)})
           Path("font-inspection.json").write_text(json.dumps(reports, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -75,7 +67,7 @@ jobs:
           if not reports:
               raise SystemExit("No TTF/OTF/TTC font found in source ZIP")
           if not any("axes" in r and r["axes"] for r in reports):
-              raise SystemExit("No variable font fvar axes detected; stopping before any font modification")
+              raise SystemExit("No variable font fvar axes detected")
           PY
           python inspect_font.py
       - name: Upload inspection output and original font files

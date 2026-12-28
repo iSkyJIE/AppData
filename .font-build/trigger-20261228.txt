@@ -1,0 +1,1 @@
+Trigger isolated AliMama Yuan VF inspection workflow.

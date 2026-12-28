@@ -62,7 +62,7 @@ jobs:
                                       for first, records in getattr(st, "ligatures", {}).items():
                                           for rec in records:
                                               if first == "f" and rec.Component in (["i"], ["l"]):
-                                                  ligatures.append({"lookup": li, "first": first, "components": rec.Component, "replacement": rec.Lig glyph})
+                                                  ligatures.append({"lookup": li, "first": first, "components": rec.Component, "replacement": rec.LigGlyph})
                       reports.append({
                           "file": str(path), "face": index, "glyphs": len(font.getGlyphOrder()),
                           "tables": sorted(font.keys()), "names": {k: sorted(v) for k,v in names.items()},

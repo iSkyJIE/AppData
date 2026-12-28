@@ -1,0 +1,88 @@
+name: Inspect AliMama Yuan Variable Font
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/inspect-alimama-vf.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download source ZIP from repository
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 \
+            "https://raw.githubusercontent.com/iSkyJIE/AppData/main/%E9%98%BF%E9%87%8C%E5%A6%88%E5%A6%88%E6%96%B9%E5%9C%86%E4%BD%93_VF-v1.004.zip" \
+            -o source.zip
+          unzip -l source.zip
+          mkdir extracted
+          unzip -q source.zip -d extracted
+      - name: Inspect font tables and variable axes
+        run: |
+          python -m pip install --quiet fonttools brotli
+          cat > inspect_font.py <<'PY'
+          from pathlib import Path
+          from fontTools.ttLib import TTFont
+          import json
+
+          root = Path("extracted")
+          reports = []
+          for path in sorted(root.rglob("*")):
+              if not path.is_file() or path.suffix.lower() not in {".ttf", ".otf", ".ttc"}:
+                  continue
+              try:
+                  if path.suffix.lower() == ".ttc":
+                      from fontTools.ttLib import TTCollection
+                      coll = TTCollection(str(path), lazy=False)
+                      fonts = coll.fonts
+                  else:
+                      fonts = [TTFont(str(path), lazy=False)]
+                  for index, font in enumerate(fonts):
+                      names = {}
+                      if "name" in font:
+                          for n in font["name"].names:
+                              if n.nameID in (1, 2, 4, 6, 16, 17):
+                                  try: names.setdefault(str(n.nameID), set()).add(n.toUnicode())
+                                  except Exception: pass
+                      axes = []
+                      instances = []
+                      if "fvar" in font:
+                          axes = [{"tag": a.axisTag, "min": a.minValue, "default": a.defaultValue, "max": a.maxValue} for a in font["fvar"].axes]
+                          instances = [{"name": (font["name"].getDebugName(i.subfamilyNameID) or ""), "coordinates": i.coordinates} for i in font["fvar"].instances]
+                      ligatures = []
+                      if "GSUB" in font and font["GSUB"].table.LookupList:
+                          for li, lookup in enumerate(font["GSUB"].table.LookupList.Lookup):
+                              if lookup.LookupType == 4:
+                                  for st in lookup.SubTable:
+                                      for first, records in getattr(st, "ligatures", {}).items():
+                                          for rec in records:
+                                              if first == "f" and rec.Component in (["i"], ["l"]):
+                                                  ligatures.append({"lookup": li, "first": first, "components": rec.Component, "replacement": rec.Lig glyph})
+                      reports.append({
+                          "file": str(path), "face": index, "glyphs": len(font.getGlyphOrder()),
+                          "tables": sorted(font.keys()), "names": {k: sorted(v) for k,v in names.items()},
+                          "axes": axes, "named_instances": instances, "fi_fl_ligatures": ligatures
+                      })
+              except Exception as e:
+                  reports.append({"file": str(path), "error": repr(e)})
+          Path("font-inspection.json").write_text(json.dumps(reports, ensure_ascii=False, indent=2), encoding="utf-8")
+          print(json.dumps(reports, ensure_ascii=False, indent=2))
+          if not reports:
+              raise SystemExit("No TTF/OTF/TTC font found in source ZIP")
+          if not any("axes" in r and r["axes"] for r in reports):
+              raise SystemExit("No variable font fvar axes detected; stopping before any font modification")
+          PY
+          python inspect_font.py
+      - name: Upload inspection output and original font files
+        uses: actions/upload-artifact@v4
+        with:
+          name: alimama-vf-inspection
+          path: |
+            extracted/
+            font-inspection.json
+          if-no-files-found: error
